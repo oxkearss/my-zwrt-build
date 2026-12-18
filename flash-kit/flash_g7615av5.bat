@@ -18,6 +18,9 @@ if not exist "%FW_FILE%" (
     exit /b 1
 )
 
+set "SCP_OPT=-O"
+scp -O 2>&1 | findstr /i /c:"unknown option" /c:"illegal option" >nul && set "SCP_OPT="
+
 echo [1/5] 清理旧的 192.168.1.1 SSH 主机指纹...
 ssh-keygen -R 192.168.1.1 >nul 2>&1
 
@@ -30,7 +33,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-for /f "usebackq delims=" %%M in (`ssh -o StrictHostKeyChecking=accept-new root@192.168.1.1 "cat /sys/class/net/br-lan/address 2>/dev/null | tr -d ':'"`) do set "DEV_MAC=%%M"
+for /f "usebackq delims=" %%M in (`ssh root@192.168.1.1 "cat /sys/class/net/br-lan/address 2>/dev/null | tr -d ':'"`) do set "DEV_MAC=%%M"
 if "%DEV_MAC%"=="" (
     for /f "usebackq delims=" %%T in (`powershell -NoProfile -Command "Get-Date -Format 'yyyyMMdd_HHmmss'"`) do set "DEV_MAC=%%T"
 )
@@ -45,7 +48,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-scp -O -o StrictHostKeyChecking=accept-new root@192.168.1.1:/tmp/backup/mtd*.bin "%BACKUP_DIR%\"
+scp %SCP_OPT% -o StrictHostKeyChecking=accept-new root@192.168.1.1:/tmp/backup/mtd*.bin "%BACKUP_DIR%\"
 if errorlevel 1 (
     echo [错误] 下载原厂备份文件失败，已中止刷机！
     pause
@@ -69,7 +72,7 @@ for %%i in (0 1 2 3 4 5) do (
 echo [成功] 6 个原厂只读与校准分区已完整备份！
 
 echo [4/5] 上传正式版固件到路由器 /tmp/ ...
-scp -O -o StrictHostKeyChecking=accept-new "%FW_FILE%" root@192.168.1.1:/tmp/
+scp %SCP_OPT% -o StrictHostKeyChecking=accept-new "%FW_FILE%" root@192.168.1.1:/tmp/
 if errorlevel 1 (
     echo [错误] 上传正式版固件失败！
     pause
