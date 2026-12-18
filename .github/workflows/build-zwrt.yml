@@ -100,6 +100,42 @@ jobs:
           cd zwrt
           make defconfig
 
+      - name: Bundle Prism core, UI & geodata
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p zwrt/files/etc/prism/core zwrt/files/etc/prism/ui zwrt/files/etc/prism/geodata
+
+          # 1. Pre-bundle latest hardware-accelerated mihomo-zte ARM64 core
+          MIHOMO_URL=$(curl -fsSL -H "Authorization: Bearer ${GITHUB_TOKEN}" \
+            https://api.github.com/repos/v62p7w24s9-pixel/mihomo-zte/releases/latest \
+            | python3 -c "import sys, json; assets = json.load(sys.stdin)['assets']; print(next(a['browser_download_url'] for a in assets if a['name'].endswith('.gz')))")
+          echo "Downloading Mihomo core: ${MIHOMO_URL}"
+          curl -fsSL "${MIHOMO_URL}" | gzip -dc > zwrt/files/etc/prism/core/mihomo
+          chmod 755 zwrt/files/etc/prism/core/mihomo
+          file zwrt/files/etc/prism/core/mihomo | grep -q 'ARM aarch64'
+
+          # 2. Pre-bundle latest MetaCubeXD static UI (strip optional fonts like prism-ctl)
+          curl -fsSL https://github.com/MetaCubeX/metacubexd/releases/latest/download/compressed-dist.tgz -o /tmp/metacubexd.tgz
+          mkdir -p /tmp/metacubexd_extract
+          tar -xzf /tmp/metacubexd.tgz -C /tmp/metacubexd_extract
+          UI_SRC=$(dirname "$(find /tmp/metacubexd_extract -maxdepth 3 -name index.html | head -n 1)")
+          cp -r "${UI_SRC}"/. zwrt/files/etc/prism/ui/
+          find zwrt/files/etc/prism/ui -type f \( \
+            -name '*.woff2' -o -name '*.WOFF2' -o -name '*.woff' -o -name '*.WOFF' \
+            -o -name '*.ttf' -o -name '*.TTF' -o -name '*.otf' -o -name '*.OTF' \
+          \) -delete 2>/dev/null || true
+          test -f zwrt/files/etc/prism/ui/index.html
+
+          # 3. Pre-bundle slim GeoIP + GeoSite (includes CN + Douyin domains for NPU bypass)
+          curl -fsSL https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip-lite.metadb \
+            -o zwrt/files/etc/prism/geodata/geoip.metadb
+          curl -fsSL https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite-lite.dat \
+            -o zwrt/files/etc/prism/geodata/GeoSite.dat
+
+          ls -lh zwrt/files/etc/prism/core/mihomo zwrt/files/etc/prism/geodata/
+          du -sh zwrt/files/etc/prism/ui/
+
       - name: Download sources
         working-directory: zwrt
         run: |
