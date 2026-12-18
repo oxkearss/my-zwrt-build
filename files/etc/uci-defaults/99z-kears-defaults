@@ -68,4 +68,9 @@ if [ -f /etc/config/prism ]; then
 	uci commit prism
 fi
 
+# 6. Ensure MT7916 Wi-Fi WOE offload is disabled (avoids ZWRT #255/#297 packet loss behind modem)
+for mf in /etc/modules.d/*mt7915e*; do
+	[ -f "$mf" ] && printf 'mt7915e zte_woe_en=0\n' > "$mf"
+done
+
 exit 0
