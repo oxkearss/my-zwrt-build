@@ -48,7 +48,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-scp %SCP_OPT% -o StrictHostKeyChecking=accept-new root@192.168.1.1:/tmp/backup/mtd*.bin "%BACKUP_DIR%\"
+scp %SCP_OPT% -o StrictHostKeyChecking=accept-new root@192.168.1.1:/tmp/backup/mtd*.bin "%BACKUP_DIR%"
 if errorlevel 1 (
     echo [错误] 下载原厂备份文件失败，已中止刷机！
     pause
