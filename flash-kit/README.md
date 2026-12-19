@@ -9,7 +9,7 @@
 从仓库 [Releases](https://github.com/oxkearss/my-zwrt-build/releases) 下载以下文件放入同一目录：
 1. `zwrt-zte-zx279133-zte_g7615av5-initramfs.itb`（内存引导版）
 2. `zwrt-zte-zx279133-zte_g7615av5-squashfs-sysupgrade.bin`（正式持久化版）
-3. `flash_g7615av5.bat`（本目录提供的一键备份刷机脚本）
+3. `flash_g7615av5.bat`（Windows 一键备份刷机脚本）或 `flash_g7615av5.sh`（macOS / Linux 一键备份刷机脚本）
 
 ---
 
@@ -27,6 +27,18 @@
    - 打开 MobaXterm：
      - 新建串口连接：`115200 8N1`，流控 `None`。
      - 顶部 **Servers → TFTP server**：目录指向 `E:\zwrt`，点击 ▶ 启动。
+3. **macOS / Linux 电脑设置**：
+   - 准备 **USB-C 转有线网卡**（扩展坞也可）；新版 macOS 对 CH340 **原生免驱**，插入后在终端执行 `ls /dev/cu.usb*` 即可看到串口设备路径（如 `/dev/cu.usbserial-xxx`）。
+   - **临时断开 Wi-Fi** 与系统防火墙（防止拦截 UDP 69 TFTP 端口及 `192.168.1.1` 网段冲突）。
+   - 网线接光猫 **千兆口（LAN2~LAN4）**，在 `系统设置 → 网络 → USB 有线网卡` 设为手动 IP **`192.168.1.100`** / 子网掩码 `255.255.255.0`。
+   - **串口连接**：终端执行 `screen /dev/cu.usbserial-xxx 115200`（换成实际端口；退出串口按 `Ctrl+A`，松开再按 `K`，然后按 `Y` 确认）。
+   - **macOS 内置 TFTP 服务**（把 `initramfs.itb` 放进系统目录后启动）：
+     ```bash
+     sudo cp zwrt-zte-zx279133-zte_g7615av5-initramfs.itb /private/tftpboot/
+     sudo chmod 644 /private/tftpboot/zwrt-zte-zx279133-zte_g7615av5-initramfs.itb
+     sudo launchctl load -F /System/Library/LaunchDaemons/tftp.plist
+     ```
+     *(刷完后执行 `sudo launchctl unload -w /System/Library/LaunchDaemons/tftp.plist` 即可关闭。)*
 
 ---
 
@@ -45,7 +57,13 @@ bootm 0x88000000#config-1
 
 等待约 30 秒，串口刷完启动日志（能看到 `lan3: Link is Up`）即可。
 
-### 第 2 步：双击运行 `flash_g7615av5.bat`
+### 第 2 步：运行一键备份刷机脚本
+- **Windows**：双击运行 `flash_g7615av5.bat`
+- **macOS / Linux**：在固件所在目录打开终端，执行：
+  ```bash
+  chmod +x flash_g7615av5.sh && ./flash_g7615av5.sh
+  ```
+
 脚本会自动完成以下操作：
 1. 清理旧 `192.168.1.1` 指纹并校验设备确认为 `mtd7=ubi`；
 2. 按本机 MAC 创建独立目录 `backup\G7615AV5_<MAC>\`，备份并校验 6 个原厂分区（`mtd0`～`mtd5`）；

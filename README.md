@@ -1,6 +1,6 @@
 # KEARS ZWRT 定制固件与批量刷机包（中兴 ZXHN G7615AV5）
 
-基于 [`fxfall/ZWRT@next`](https://github.com/fxfall/ZWRT) 的自动化云编译仓库，内置 G7615AV5 生产默认配置、默认开启的稳态 Wi-Fi 6、离线 Prism 组件、脱敏分流规则模板及 Windows 一键备份刷机脚本。
+基于 [`fxfall/ZWRT@next`](https://github.com/fxfall/ZWRT) 的自动化云编译仓库，内置 G7615AV5 生产默认配置、默认开启的稳态 Wi-Fi 6、离线 Prism 组件、脱敏分流规则模板及 Windows / macOS / Linux 一键备份刷机脚本。
 
 - **最新成品 Release**：请前往 [Releases](https://github.com/oxkearss/my-zwrt-build/releases) 下载最新构建（新版固件已默认开启稳定 Wi-Fi 6：`KEARS-2.4G` / `KEARS-5G`，默认密码 `12345678`）
 - **iPhone 小火箭一键导入配置（零节点纯规则）**：[`rules/kears-shadowrocket.conf`](https://raw.githubusercontent.com/oxkearss/my-zwrt-build/main/rules/kears-shadowrocket.conf)（复制 Raw 链接进小火箭「配置 → 右上角 `+` → 下载 → 使用配置」直接生效）
@@ -49,9 +49,9 @@
 1. 下载最新 Release 的 3 个文件放进同一纯英文目录（如 `E:\zwrt\`）：
    - `zwrt-zte-zx279133-zte_g7615av5-initramfs.itb`
    - `zwrt-zte-zx279133-zte_g7615av5-squashfs-sysupgrade.bin`
-   - `flash_g7615av5.bat`（附 `flash-kit-README.md` 速查手册）
+   - `flash_g7615av5.bat`（Windows）或 `flash_g7615av5.sh`（macOS / Linux），附 `flash-kit-README.md` 速查手册
 2. **先关闭电脑 Wi-Fi**（避免 `initramfs.itb` 的 `192.168.1.1` 与主光猫 `192.168.1.1` 冲突），通过 TTL + TFTP 引导 `initramfs.itb` 进入内存系统（`192.168.1.1`）。
-3. 双击运行 `flash_g7615av5.bat`：自动检测 `scp -O` 兼容模式、校验 `mtd7=ubi`、按设备 MAC 备份 `mtd0`–`mtd5` 原厂关键分区、上传并刷入正式版固件，并自动复制 U-Boot `bootcmd` 到剪贴板。
+3. **运行一键脚本**：Windows 双击 `flash_g7615av5.bat`，macOS / Linux 终端执行 `chmod +x flash_g7615av5.sh && ./flash_g7615av5.sh`——自动检测 `scp -O` 兼容模式、校验 `mtd7=ubi`、按设备 MAC 备份 `mtd0`–`mtd5` 原厂关键分区、上传并刷入正式版固件，并自动复制 U-Boot `bootcmd` 到剪贴板。
 
 ### B. 已刷 ZWRT 的设备升级新版（免拆机免 TTL）
 - 直接在路由器后台 **`系统 -> 固件在线更新`** 拉取本仓库最新 Release；
@@ -106,5 +106,6 @@
 │   └── kears-rules-template.yaml      # 626 条 Prism/Mihomo 脱敏规则模板（零节点零密钥）
 └── flash-kit/
     ├── flash_g7615av5.bat             # Windows 一键备份原厂分区 + 刷机脚本
+    ├── flash_g7615av5.sh              # macOS / Linux 一键备份原厂分区 + 刷机脚本
     └── README.md                      # 刷机速查手册
 ```
