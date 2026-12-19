@@ -3,7 +3,8 @@
 基于 [`fxfall/ZWRT@next`](https://github.com/fxfall/ZWRT) 的自动化云编译仓库，内置 G7615AV5 生产默认配置、默认开启的稳态 Wi-Fi 6、离线 Prism 组件、脱敏分流规则模板及 Windows 一键备份刷机脚本。
 
 - **最新成品 Release**：请前往 [Releases](https://github.com/oxkearss/my-zwrt-build/releases) 下载最新构建（新版固件已默认开启稳定 Wi-Fi 6：`KEARS-2.4G` / `KEARS-5G`，默认密码 `12345678`）
-- **脱敏分流规则模板**：[`rules/kears-rules-template.yaml`](rules/kears-rules-template.yaml)（626 条通用规则，零节点零密钥）
+- **iPhone 小火箭一键导入配置（零节点纯规则）**：[`rules/kears-shadowrocket.conf`](https://raw.githubusercontent.com/oxkearss/my-zwrt-build/main/rules/kears-shadowrocket.conf)（复制 Raw 链接进小火箭「配置 → 右上角 `+` → 下载 → 使用配置」直接生效）
+- **Prism / Mihomo / FlClash 规则模板（零节点）**：[`rules/kears-rules-template.yaml`](https://raw.githubusercontent.com/oxkearss/my-zwrt-build/main/rules/kears-rules-template.yaml)（下载后替换示例节点即可导入）
 - **适用定位**：挂在主光猫/主路由下做高性能二级分流路由（2.5G 口 `lan1` 做 WAN），开箱即连已修复丢包问题的自带 Wi-Fi 6。
 
 ---
@@ -23,7 +24,7 @@
 | 预装软件包 | `luci-app-prism`、`tailscale`、`luci-app-zte-sqm`、`luci-app-fwupdate`（更新源已指向本仓库） |
 | 出厂离线内置 Prism 三件套 | 最新中兴 BTTL SEC 硬件加速版 **Mihomo ARM64 内核**（`/etc/prism/core/mihomo`）· **MetaCubeXD 面板**（`:9090`，已精简字体）· 精简 **GeoIP (`geoip.metadb`) & GeoSite (`GeoSite.dat`)** |
 | Prism 默认参数 | 关闭 Prism IPv6、勾选「抑制 UDP 443 (QUIC) 协议」、开启订阅每日自动更新；订阅 URL 与 Tailscale 密钥全空 |
-| 分流规则模板 | [`rules/kears-rules-template.yaml`](rules/kears-rules-template.yaml)（626 条脱敏规则，零节点零密钥，含国内银行/云闪付/`Apple` 直连、Tailscale 内网直连、81 域一键开关 `AdBlock` 及 `support-x25519mlkem768: true` 示例） |
+| 分流规则与小火箭直链 | **小火箭一键导入 `.conf`**：[`kears-shadowrocket.conf`](https://raw.githubusercontent.com/oxkearss/my-zwrt-build/main/rules/kears-shadowrocket.conf)（零节点，走用户首页节点）<br>**Prism / Mihomo / FlClash `.yaml`**：[`kears-rules-template.yaml`](https://raw.githubusercontent.com/oxkearss/my-zwrt-build/main/rules/kears-rules-template.yaml)（626 条脱敏规则，含国内银行/`Apple` 直连、Tailscale 直连、81 域一键开关 `AdBlock` 及 `support-x25519mlkem768: true` 示例） |
 
 ---
 
@@ -101,7 +102,8 @@
 │   ├── etc/hotplug.d/ieee80211/95-kears-wifi-init  # 首次刷机默认开启稳态 Wi-Fi 6
 │   └── etc/uci-defaults/99z-kears-defaults
 ├── rules/
-│   └── kears-rules-template.yaml      # 626 条脱敏分流规则模板（零节点零密钥）
+│   ├── kears-shadowrocket.conf        # iPhone 小火箭一键导入纯规则配置（零节点）
+│   └── kears-rules-template.yaml      # 626 条 Prism/Mihomo 脱敏规则模板（零节点零密钥）
 └── flash-kit/
     ├── flash_g7615av5.bat             # Windows 一键备份原厂分区 + 刷机脚本
     └── README.md                      # 刷机速查手册
