@@ -107,4 +107,11 @@ for mf in /etc/modules.d/*mt7915e*; do
 	[ -f "$mf" ] && printf 'mt7915e zte_woe_en=0\n' > "$mf"
 done
 
+# 9. Enable USB Print Server (p910nd on TCP 9100, LAN-only via fw4)
+if [ -f /etc/config/p910nd ] && uci -q get p910nd.@p910nd[0] >/dev/null 2>&1; then
+	uci set p910nd.@p910nd[0].enabled='1'
+	uci set p910nd.@p910nd[0].bidirectional='1'
+	uci commit p910nd
+fi
+
 exit 0
