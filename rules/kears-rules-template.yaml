@@ -2,11 +2,12 @@
 # ------------------------------------------------------------------
 # 安全说明：本文件【零真实节点、零私人订阅、零密钥、零个人 IP/域名】，可放心参考使用。
 # 使用方法：
-#   1. 将下方 proxies 中的 YOUR-CLEAN-NODE（纯净度高，适合 AI / 银行 / 社交）
-#      与 YOUR-HIGH-TRAFFIC-NODE（流量充足，适合 YouTube / 常规流媒体）替换为你自己的节点。
+#   1. 将下方 proxies 中的 YOUR-CLEAN-NODE（日本纯净节点 JP，默认跑 TikTok / 银行 / 交易所 / AI / X / TG / Google-Dev）
+#      与 YOUR-HIGH-TRAFFIC-NODE（美国大流量节点 US，默认跑 PayPal / YouTube / Meta / 兜底 PROXY）替换为你自己的节点。
 #   2. 如服务端升级到 Xray 26.9.8+ / 26.10+，请保留 reality-opts 下的
 #      `support-x25519mlkem768: true`，避免报 `REALITY authentication failed`。
 #   3. 特性亮点：
+#      - PayPal 严格锁定美国节点（失败 REJECT，防美区风控）；TikTok 严格锁定日本节点（失败 REJECT，防跨区封号）
 #      - 国内六大行/主流银行/外资行中国区/银联/券商/Tailscale(100.64.0.0/10) 高优先级直连
 #      - 独立 `Apple` 分组默认 DIRECT（App Store/iCloud 走国内 CDN，必要时面板一键切代理）
 #      - 极简 `AdBlock` 分组（仅拦截 81 个纯广告联盟与开屏 SDK，默认 REJECT，误杀可一键切 DIRECT）
@@ -88,11 +89,37 @@ proxy-groups:
       - YOUR-CLEAN-NODE
       - DIRECT
 
+  - name: PayPal
+    type: select
+    proxies:
+      - YOUR-HIGH-TRAFFIC-NODE
+      - REJECT
+
+  - name: TikTok
+    type: select
+    proxies:
+      - YOUR-CLEAN-NODE
+      - REJECT
+
+  - name: Claude
+    type: select
+    proxies:
+      - YOUR-CLEAN-NODE
+      - YOUR-HIGH-TRAFFIC-NODE
+      - PROXY
+
   - name: AI
     type: select
     proxies:
       - YOUR-CLEAN-NODE
       - YOUR-HIGH-TRAFFIC-NODE
+      - PROXY
+
+  - name: AI-Media
+    type: select
+    proxies:
+      - YOUR-HIGH-TRAFFIC-NODE
+      - YOUR-CLEAN-NODE
       - PROXY
 
   - name: Finance-Bank
@@ -309,6 +336,14 @@ rules:
   - DOMAIN-SUFFIX,admaster.com.cn,AdBlock
   - DOMAIN-SUFFIX,allyes.com,AdBlock
   - DOMAIN-SUFFIX,mediav.com,AdBlock
+  - DOMAIN-SUFFIX,paypal.com,PayPal
+  - DOMAIN-SUFFIX,paypalobjects.com,PayPal
+  - DOMAIN-SUFFIX,paypal.me,PayPal
+  - DOMAIN-SUFFIX,paypal-mktg.com,PayPal
+  - DOMAIN-SUFFIX,paypal-communication.com,PayPal
+  - DOMAIN-SUFFIX,braintreegateway.com,PayPal
+  - DOMAIN-SUFFIX,braintree-api.com,PayPal
+  - DOMAIN-SUFFIX,venmo.com,PayPal
   - DOMAIN-SUFFIX,wise.com,Finance-Bank
   - DOMAIN-SUFFIX,transferwise.com,Finance-Bank
   - DOMAIN-SUFFIX,tw-cdn.com,Finance-Bank
@@ -318,8 +353,6 @@ rules:
   - DOMAIN-SUFFIX,ifastfinancial.com,Finance-Bank
   - DOMAIN-SUFFIX,ifastnetwork.com,Finance-Bank
   - DOMAIN-SUFFIX,fsmone.com,Finance-Bank
-  - DOMAIN-SUFFIX,paypal.com,Finance-Bank
-  - DOMAIN-SUFFIX,paypalobjects.com,Finance-Bank
   - DOMAIN-SUFFIX,revolut.com,Finance-Bank
   - DOMAIN-SUFFIX,n26.com,Finance-Bank
   - DOMAIN-SUFFIX,monzo.com,Finance-Bank
@@ -383,17 +416,32 @@ rules:
   - DOMAIN-SUFFIX,dexscreener.com,Crypto-UCard
   - DOMAIN-SUFFIX,defillama.com,Crypto-UCard
   - DOMAIN-SUFFIX,uniswap.org,Crypto-UCard
+  - DOMAIN-SUFFIX,anthropic.com,Claude
+  - DOMAIN-SUFFIX,claude.ai,Claude
+  - DOMAIN-SUFFIX,claude.com,Claude
+  - DOMAIN-SUFFIX,claudeusercontent.com,Claude
+  - DOMAIN-SUFFIX,sora.com,AI-Media
+  - DOMAIN-SUFFIX,videos.openai.com,AI-Media
+  - DOMAIN-SUFFIX,runwayml.com,AI-Media
+  - DOMAIN-SUFFIX,midjourney.com,AI-Media
+  - DOMAIN-SUFFIX,suno.com,AI-Media
+  - DOMAIN-SUFFIX,suno.ai,AI-Media
+  - DOMAIN-SUFFIX,elevenlabs.io,AI-Media
+  - DOMAIN-SUFFIX,heygen.com,AI-Media
+  - DOMAIN-SUFFIX,lumalabs.ai,AI-Media
+  - DOMAIN-SUFFIX,pika.art,AI-Media
+  - DOMAIN-SUFFIX,klingai.com,AI-Media
+  - DOMAIN-SUFFIX,krea.ai,AI-Media
+  - DOMAIN-SUFFIX,hailuoai.video,AI-Media
+  - DOMAIN-SUFFIX,vidu.studio,AI-Media
+  - DOMAIN-SUFFIX,huggingface.co,AI-Media
+  - DOMAIN-SUFFIX,hf.co,AI-Media
   - DOMAIN-SUFFIX,openai.com,AI
   - DOMAIN-SUFFIX,chatgpt.com,AI
   - DOMAIN-SUFFIX,chat.com,AI
   - DOMAIN-SUFFIX,oaistatic.com,AI
   - DOMAIN-SUFFIX,oaiusercontent.com,AI
   - DOMAIN-SUFFIX,auth0.com,AI
-  - DOMAIN-SUFFIX,sora.com,AI
-  - DOMAIN-SUFFIX,anthropic.com,AI
-  - DOMAIN-SUFFIX,claude.ai,AI
-  - DOMAIN-SUFFIX,claude.com,AI
-  - DOMAIN-SUFFIX,claudeusercontent.com,AI
   - DOMAIN-SUFFIX,gemini.google.com,AI
   - DOMAIN-SUFFIX,aistudio.google.com,AI
   - DOMAIN-SUFFIX,makersuite.google.com,AI
@@ -420,16 +468,24 @@ rules:
   - DOMAIN-SUFFIX,copilot.microsoft.com,AI
   - DOMAIN-SUFFIX,poe.com,AI
   - DOMAIN-SUFFIX,openrouter.ai,AI
-  - DOMAIN-SUFFIX,huggingface.co,AI
-  - DOMAIN-SUFFIX,hf.co,AI
-  - DOMAIN-SUFFIX,midjourney.com,AI
-  - DOMAIN-SUFFIX,elevenlabs.io,AI
-  - DOMAIN-SUFFIX,suno.com,AI
-  - DOMAIN-SUFFIX,suno.ai,AI
-  - DOMAIN-SUFFIX,runwayml.com,AI
   - DOMAIN-SUFFIX,manus.im,AI
   - DOMAIN-SUFFIX,notion.so,AI
   - DOMAIN-SUFFIX,notion.site,AI
+  - DOMAIN-SUFFIX,tiktok.com,TikTok
+  - DOMAIN-SUFFIX,tiktokv.com,TikTok
+  - DOMAIN-SUFFIX,tiktokv.us,TikTok
+  - DOMAIN-SUFFIX,tiktokw.us,TikTok
+  - DOMAIN-SUFFIX,tiktokcdn.com,TikTok
+  - DOMAIN-SUFFIX,tiktokcdn-us.com,TikTok
+  - DOMAIN-SUFFIX,tiktokcdn-eu.com,TikTok
+  - DOMAIN-SUFFIX,tiktokrow-cdn.com,TikTok
+  - DOMAIN-SUFFIX,ttwstatic.com,TikTok
+  - DOMAIN-SUFFIX,tik-tokapi.com,TikTok
+  - DOMAIN-SUFFIX,musical.ly,TikTok
+  - DOMAIN-SUFFIX,byteoversea.com,TikTok
+  - DOMAIN-SUFFIX,sgsnssdk.com,TikTok
+  - DOMAIN-SUFFIX,isnssdk.com,TikTok
+  - DOMAIN-KEYWORD,tiktok,TikTok
   - DOMAIN-SUFFIX,youtube.com,YouTube
   - DOMAIN-SUFFIX,youtu.be,YouTube
   - DOMAIN-SUFFIX,googlevideo.com,YouTube
@@ -444,10 +500,6 @@ rules:
   - DOMAIN-SUFFIX,nflxso.net,YouTube
   - DOMAIN-SUFFIX,twitch.tv,YouTube
   - DOMAIN-SUFFIX,ttvnw.net,YouTube
-  - DOMAIN-SUFFIX,tiktok.com,YouTube
-  - DOMAIN-SUFFIX,tiktokv.com,YouTube
-  - DOMAIN-SUFFIX,tiktokcdn.com,YouTube
-  - DOMAIN-SUFFIX,byteoversea.com,YouTube
   - DOMAIN-SUFFIX,spotify.com,YouTube
   - DOMAIN-SUFFIX,scdn.co,YouTube
   - DOMAIN-SUFFIX,x.com,X-Telegram
