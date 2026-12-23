@@ -2,12 +2,13 @@
 # ------------------------------------------------------------------
 # 安全说明：本文件【零真实节点、零私人订阅、零密钥、零个人 IP/域名】，可放心参考使用。
 # 使用方法：
-#   1. 将下方 proxies 中的 YOUR-CLEAN-NODE（日本纯净节点 JP，默认跑 TikTok / 银行 / 交易所 / AI / X / TG / Google-Dev）
-#      与 YOUR-HIGH-TRAFFIC-NODE（美国大流量节点 US，默认跑 PayPal / YouTube / Meta / 兜底 PROXY）替换为你自己的节点。
+#   1. 将下方 proxies 中的 YOUR-CLEAN-NODE（日本纯净节点 JP，默认跑 TikTok / 银行 / 交易所 / Claude / AI / Google-Dev）
+#      与 YOUR-HIGH-TRAFFIC-NODE（美国大流量节点 US，默认跑 PayPal / MAJORITY / X(含 Grok/xAI) / Telegram / AI-Media / YouTube / Meta / 兜底 PROXY）替换为你自己的节点。
 #   2. 如服务端升级到 Xray 26.9.8+ / 26.10+，请保留 reality-opts 下的
 #      `support-x25519mlkem768: true`，避免报 `REALITY authentication failed`。
 #   3. 特性亮点：
-#      - PayPal 严格锁定美国节点（失败 REJECT，防美区风控）；TikTok 严格锁定日本节点（失败 REJECT，防跨区封号）
+#      - PayPal / MAJORITY 严格锁定美国节点（失败 REJECT，防美区风控）；TikTok 严格锁定日本节点（失败 REJECT，防跨区封号）
+#      - X / Twitter / Grok / xAI / Grokipedia / Telegram 统一走美国大流量节点（日本备选）
 #      - 国内六大行/主流银行/外资行中国区/银联/券商/Tailscale(100.64.0.0/10) 高优先级直连
 #      - 独立 `Apple` 分组默认 DIRECT（App Store/iCloud 走国内 CDN，必要时面板一键切代理）
 #      - 极简 `AdBlock` 分组（仅拦截 81 个纯广告联盟与开屏 SDK，默认 REJECT，误杀可一键切 DIRECT）
@@ -95,6 +96,12 @@ proxy-groups:
       - YOUR-HIGH-TRAFFIC-NODE
       - REJECT
 
+  - name: MAJORITY
+    type: select
+    proxies:
+      - YOUR-HIGH-TRAFFIC-NODE
+      - REJECT
+
   - name: TikTok
     type: select
     proxies:
@@ -136,11 +143,18 @@ proxy-groups:
       - YOUR-HIGH-TRAFFIC-NODE
       - PROXY
 
-  - name: X-Telegram
+  - name: X
     type: select
     proxies:
-      - YOUR-CLEAN-NODE
       - YOUR-HIGH-TRAFFIC-NODE
+      - YOUR-CLEAN-NODE
+      - PROXY
+
+  - name: Telegram
+    type: select
+    proxies:
+      - YOUR-HIGH-TRAFFIC-NODE
+      - YOUR-CLEAN-NODE
       - PROXY
 
   - name: Google-Dev
@@ -344,6 +358,8 @@ rules:
   - DOMAIN-SUFFIX,braintreegateway.com,PayPal
   - DOMAIN-SUFFIX,braintree-api.com,PayPal
   - DOMAIN-SUFFIX,venmo.com,PayPal
+  - DOMAIN-SUFFIX,majority.com,MAJORITY
+  - DOMAIN-SUFFIX,axiombanking.com,MAJORITY
   - DOMAIN-SUFFIX,wise.com,Finance-Bank
   - DOMAIN-SUFFIX,transferwise.com,Finance-Bank
   - DOMAIN-SUFFIX,tw-cdn.com,Finance-Bank
@@ -457,8 +473,6 @@ rules:
   - DOMAIN-SUFFIX,codeassist.google.com,AI
   - DOMAIN-SUFFIX,cloudcode-pa.googleapis.com,AI
   - DOMAIN-SUFFIX,daily-cloudcode-pa.googleapis.com,AI
-  - DOMAIN-SUFFIX,x.ai,AI
-  - DOMAIN-SUFFIX,grok.com,AI
   - DOMAIN-SUFFIX,cursor.sh,AI
   - DOMAIN-SUFFIX,cursor.com,AI
   - DOMAIN-SUFFIX,windsurf.com,AI
@@ -502,28 +516,39 @@ rules:
   - DOMAIN-SUFFIX,ttvnw.net,YouTube
   - DOMAIN-SUFFIX,spotify.com,YouTube
   - DOMAIN-SUFFIX,scdn.co,YouTube
-  - DOMAIN-SUFFIX,x.com,X-Telegram
-  - DOMAIN-SUFFIX,twitter.com,X-Telegram
-  - DOMAIN-SUFFIX,twimg.com,X-Telegram
-  - DOMAIN-SUFFIX,t.co,X-Telegram
-  - DOMAIN-SUFFIX,twttr.com,X-Telegram
-  - DOMAIN-SUFFIX,tweetdeck.com,X-Telegram
-  - DOMAIN-SUFFIX,pscp.tv,X-Telegram
-  - DOMAIN-SUFFIX,periscope.tv,X-Telegram
-  - DOMAIN-SUFFIX,telegram.org,X-Telegram
-  - DOMAIN-SUFFIX,t.me,X-Telegram
-  - DOMAIN-SUFFIX,tdesktop.com,X-Telegram
-  - DOMAIN-SUFFIX,telegra.ph,X-Telegram
-  - DOMAIN-SUFFIX,telesco.pe,X-Telegram
-  - IP-CIDR,91.108.4.0/22,X-Telegram,no-resolve
-  - IP-CIDR,91.108.8.0/22,X-Telegram,no-resolve
-  - IP-CIDR,91.108.12.0/22,X-Telegram,no-resolve
-  - IP-CIDR,91.108.16.0/22,X-Telegram,no-resolve
-  - IP-CIDR,91.108.20.0/22,X-Telegram,no-resolve
-  - IP-CIDR,91.108.56.0/22,X-Telegram,no-resolve
-  - IP-CIDR,149.154.160.0/20,X-Telegram,no-resolve
-  - IP-CIDR,91.105.192.0/23,X-Telegram,no-resolve
-  - IP-CIDR,185.76.151.0/24,X-Telegram,no-resolve
+  - DOMAIN-SUFFIX,x.com,X
+  - DOMAIN-SUFFIX,twitter.com,X
+  - DOMAIN-SUFFIX,twimg.com,X
+  - DOMAIN-SUFFIX,t.co,X
+  - DOMAIN-SUFFIX,twttr.com,X
+  - DOMAIN-SUFFIX,twttr.net,X
+  - DOMAIN-SUFFIX,twitter.co,X
+  - DOMAIN-SUFFIX,twitter.jp,X
+  - DOMAIN-SUFFIX,twitterinc.com,X
+  - DOMAIN-SUFFIX,tweetdeck.com,X
+  - DOMAIN-SUFFIX,pscp.tv,X
+  - DOMAIN-SUFFIX,periscope.tv,X
+  - DOMAIN-SUFFIX,vine.co,X
+  - DOMAIN-SUFFIX,ads-twitter.com,X
+  - DOMAIN-SUFFIX,cms-twdigitalassets.com,X
+  - DOMAIN-SUFFIX,x.ai,X
+  - DOMAIN-SUFFIX,grok.com,X
+  - DOMAIN-SUFFIX,xai.com,X
+  - DOMAIN-SUFFIX,grokipedia.com,X
+  - DOMAIN-SUFFIX,telegram.org,Telegram
+  - DOMAIN-SUFFIX,t.me,Telegram
+  - DOMAIN-SUFFIX,tdesktop.com,Telegram
+  - DOMAIN-SUFFIX,telegra.ph,Telegram
+  - DOMAIN-SUFFIX,telesco.pe,Telegram
+  - IP-CIDR,91.108.4.0/22,Telegram,no-resolve
+  - IP-CIDR,91.108.8.0/22,Telegram,no-resolve
+  - IP-CIDR,91.108.12.0/22,Telegram,no-resolve
+  - IP-CIDR,91.108.16.0/22,Telegram,no-resolve
+  - IP-CIDR,91.108.20.0/22,Telegram,no-resolve
+  - IP-CIDR,91.108.56.0/22,Telegram,no-resolve
+  - IP-CIDR,149.154.160.0/20,Telegram,no-resolve
+  - IP-CIDR,91.105.192.0/23,Telegram,no-resolve
+  - IP-CIDR,185.76.151.0/24,Telegram,no-resolve
   - DOMAIN-SUFFIX,meta.com,Meta
   - DOMAIN-SUFFIX,meta.ai,Meta
   - DOMAIN-SUFFIX,facebook.com,Meta
