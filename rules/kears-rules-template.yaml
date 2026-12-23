@@ -3,7 +3,7 @@
 # 安全说明：本文件【零真实节点、零私人订阅、零密钥、零个人 IP/域名】，可放心参考使用。
 # 使用方法：
 #   1. 将下方 proxies 中的 YOUR-CLEAN-NODE（日本纯净节点 JP，默认跑 TikTok / 银行 / 交易所 / Claude / AI / Google-Dev）
-#      与 YOUR-HIGH-TRAFFIC-NODE（美国大流量节点 US，默认跑 PayPal / MAJORITY / X(含 Grok/xAI) / Telegram / AI-Media / YouTube / Meta / 兜底 PROXY）替换为你自己的节点。
+#      与 YOUR-HIGH-TRAFFIC-NODE（美国大流量节点 US，默认跑 PayPal / MAJORITY / X(含 Grok/xAI) / Telegram / Gemini / AI-Media / YouTube / Meta / 兜底 PROXY）替换为你自己的节点。
 #   2. 如服务端升级到 Xray 26.9.8+ / 26.10+，请保留 reality-opts 下的
 #      `support-x25519mlkem768: true`，避免报 `REALITY authentication failed`。
 #   3. 特性亮点：
@@ -113,6 +113,13 @@ proxy-groups:
     proxies:
       - YOUR-CLEAN-NODE
       - YOUR-HIGH-TRAFFIC-NODE
+      - PROXY
+
+  - name: Gemini
+    type: select
+    proxies:
+      - YOUR-HIGH-TRAFFIC-NODE
+      - YOUR-CLEAN-NODE
       - PROXY
 
   - name: AI
@@ -436,6 +443,31 @@ rules:
   - DOMAIN-SUFFIX,claude.ai,Claude
   - DOMAIN-SUFFIX,claude.com,Claude
   - DOMAIN-SUFFIX,claudeusercontent.com,Claude
+  - DOMAIN-SUFFIX,gemini.google.com,Gemini
+  - DOMAIN-SUFFIX,gemini.google,Gemini
+  - DOMAIN-SUFFIX,bard.google.com,Gemini
+  - DOMAIN-SUFFIX,aistudio.google.com,Gemini
+  - DOMAIN-SUFFIX,makersuite.google.com,Gemini
+  - DOMAIN-SUFFIX,generativelanguage.googleapis.com,Gemini
+  - DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com,Gemini
+  - DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com,Gemini
+  - DOMAIN-SUFFIX,alkalicore-pa.clients6.google.com,Gemini
+  - DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com,Gemini
+  - DOMAIN-SUFFIX,aisandbox-pa.googleapis.com,Gemini
+  - DOMAIN-SUFFIX,geller-pa.googleapis.com,Gemini
+  - DOMAIN-SUFFIX,ai.google.dev,Gemini
+  - DOMAIN-SUFFIX,deepmind.com,Gemini
+  - DOMAIN-SUFFIX,deepmind.google,Gemini
+  - DOMAIN-SUFFIX,notebooklm.google.com,Gemini
+  - DOMAIN-SUFFIX,notebooklm.google,Gemini
+  - DOMAIN-SUFFIX,labs.google,Gemini
+  - DOMAIN-SUFFIX,jules.google.com,Gemini
+  - DOMAIN-SUFFIX,jules.google,Gemini
+  - DOMAIN-SUFFIX,antigravity.google,Gemini
+  - DOMAIN-SUFFIX,codeassist.google.com,Gemini
+  - DOMAIN-SUFFIX,cloudaicompanion.googleapis.com,Gemini
+  - DOMAIN-SUFFIX,cloudcode-pa.googleapis.com,Gemini
+  - DOMAIN-SUFFIX,daily-cloudcode-pa.googleapis.com,Gemini
   - DOMAIN-SUFFIX,sora.com,AI-Media
   - DOMAIN-SUFFIX,videos.openai.com,AI-Media
   - DOMAIN-SUFFIX,runwayml.com,AI-Media
@@ -458,21 +490,6 @@ rules:
   - DOMAIN-SUFFIX,oaistatic.com,AI
   - DOMAIN-SUFFIX,oaiusercontent.com,AI
   - DOMAIN-SUFFIX,auth0.com,AI
-  - DOMAIN-SUFFIX,gemini.google.com,AI
-  - DOMAIN-SUFFIX,aistudio.google.com,AI
-  - DOMAIN-SUFFIX,makersuite.google.com,AI
-  - DOMAIN-SUFFIX,generativelanguage.googleapis.com,AI
-  - DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com,AI
-  - DOMAIN-SUFFIX,ai.google.dev,AI
-  - DOMAIN-SUFFIX,deepmind.com,AI
-  - DOMAIN-SUFFIX,deepmind.google,AI
-  - DOMAIN-SUFFIX,notebooklm.google.com,AI
-  - DOMAIN-SUFFIX,notebooklm.google,AI
-  - DOMAIN-SUFFIX,labs.google,AI
-  - DOMAIN-SUFFIX,antigravity.google,AI
-  - DOMAIN-SUFFIX,codeassist.google.com,AI
-  - DOMAIN-SUFFIX,cloudcode-pa.googleapis.com,AI
-  - DOMAIN-SUFFIX,daily-cloudcode-pa.googleapis.com,AI
   - DOMAIN-SUFFIX,cursor.sh,AI
   - DOMAIN-SUFFIX,cursor.com,AI
   - DOMAIN-SUFFIX,windsurf.com,AI
