@@ -357,6 +357,16 @@ rules:
   - DOMAIN-SUFFIX,admaster.com.cn,AdBlock
   - DOMAIN-SUFFIX,allyes.com,AdBlock
   - DOMAIN-SUFFIX,mediav.com,AdBlock
+  - DOMAIN-SUFFIX,httpdns.alicdn.com,AdBlock
+  - DOMAIN-SUFFIX,httpdns-api.aliyuncs.com,AdBlock
+  - DOMAIN-SUFFIX,httpdns.n.netease.com,AdBlock
+  - DOMAIN-SUFFIX,httpdns.music.163.com,AdBlock
+  - DOMAIN-SUFFIX,httpdns.bilivideo.com,AdBlock
+  - DOMAIN-SUFFIX,httpdns.meituan.com,AdBlock
+  - DOMAIN-SUFFIX,httpdns.baidu.com,AdBlock
+  - DOMAIN-SUFFIX,httpdns.volcengineapi.com,AdBlock
+  - DOMAIN-SUFFIX,httpdns.push.oppomobile.com,AdBlock
+  - DOMAIN-SUFFIX,httpdns.calorietech.com,AdBlock
   - DOMAIN-SUFFIX,paypal.com,PayPal
   - DOMAIN-SUFFIX,paypalobjects.com,PayPal
   - DOMAIN-SUFFIX,paypal.me,PayPal
@@ -817,6 +827,28 @@ rules:
   - DOMAIN-SUFFIX,xfyun.cn,DIRECT
   - DOMAIN-SUFFIX,bigmodel.cn,DIRECT
   - DOMAIN-SUFFIX,zhipuai.cn,DIRECT
+  - DOMAIN-SUFFIX,kimi.com,DIRECT
+  - DOMAIN-SUFFIX,kimi.ai,DIRECT
+  - DOMAIN-SUFFIX,qwen.ai,DIRECT
+  - DOMAIN-SUFFIX,qwenlm.ai,DIRECT
+  - DOMAIN-SUFFIX,dashscope.aliyuncs.com,DIRECT
+  - DOMAIN-SUFFIX,chatglm.cn,DIRECT
+  - DOMAIN-SUFFIX,yuanbao.tencent.com,DIRECT
+  - DOMAIN-SUFFIX,hunyuan.tencent.com,DIRECT
+  - DOMAIN-SUFFIX,jimeng.jianying.com,DIRECT
+  - DOMAIN-SUFFIX,jianying.com,DIRECT
+  - DOMAIN-SUFFIX,minimax.chat,DIRECT
+  - DOMAIN-SUFFIX,minimaxi.com,DIRECT
+  - DOMAIN-SUFFIX,hailuoai.com,DIRECT
+  - DOMAIN-SUFFIX,baichuan-ai.com,DIRECT
+  - DOMAIN-SUFFIX,stepfun.com,DIRECT
+  - DOMAIN-SUFFIX,yiyan.baidu.com,DIRECT
+  - DOMAIN-SUFFIX,qianfan.baidubce.com,DIRECT
+  - DOMAIN-SUFFIX,tiangong.cn,DIRECT
+  - DOMAIN-SUFFIX,metaso.cn,DIRECT
+  - DOMAIN-SUFFIX,siliconflow.cn,DIRECT
+  - DOMAIN-SUFFIX,modelscope.cn,DIRECT
+  - DOMAIN-SUFFIX,liblib.art,DIRECT
   - DOMAIN-SUFFIX,didiglobal.com,DIRECT
   - DOMAIN-SUFFIX,didichuxing.com,DIRECT
   - DOMAIN-SUFFIX,xiaojukeji.com,DIRECT
